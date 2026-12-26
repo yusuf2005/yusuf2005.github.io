@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>Yusuf Saghir</title>
+<meta name="claude:search" content="Personal website and portfolio of Yusuf Saghir, a software engineer. A floating menu leads to a home page, an About page laid out like a CV, and four project case studies with real screenshots: a fact-checking extension, a compiler, a network sniffer and a traffic simulator. Dark with an ember glow and coral accent. Also known as: developer portfolio, online CV, resume site.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Yusuf Saghir, software engineer. Projects in language models, compilers, networking and simulation, and experience at HIVED, Thought Machine and SmallChess.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;
+  --bg:#0d0b0a;--card:#141110;--tint:#1c1817;--ink:#f5f2f0;--soft:#b3aaa6;--line:#3a312e;
+  --accent:#ff6a45;--on:#15100e;--wash:#4b2013}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:104px;background:var(--bg)}
+body{margin:0;color:var(--ink);font:17px/1.55 "Schibsted Grotesk","Helvetica Neue",Arial,sans-serif;overflow-x:clip;min-height:100vh;display:flex;flex-direction:column;
+  background:radial-gradient(1000px 900px at 88% -60px,#6b210d 0,#35130a 42%,transparent 100%) no-repeat,var(--bg)}
+h1,h2,h3,h4,p,ul,ol,dl,dd,figure{margin:0;padding:0}ul,ol{list-style:none}
+h1,h2,h3{font-weight:700;line-height:1.05;letter-spacing:-.025em;text-wrap:balance}
+h1{font-size:clamp(42px,6vw,72px);line-height:1;letter-spacing:-.04em}
+h2{font-size:clamp(32px,3.6vw,44px)}
+h3{font-size:clamp(23px,2vw,27px);line-height:1.15}
+h4{text-wrap:balance;font-size:17px;font-weight:700;line-height:1.35}
+a{color:inherit;text-underline-offset:.22em}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+.soft{color:var(--soft)}
+main{flex:1;width:100%;max-width:1120px;margin:auto;padding:128px 20px 72px}
+.view{scroll-margin-top:240px;animation:in .35s ease-out}
+@keyframes in{from{opacity:0;transform:translateY(10px)}}
+
+/* Floating menu */
+.nav{position:fixed;z-index:5;top:20px;left:50%;translate:-50% 0;display:flex;gap:4px;padding:4px;background:#181311;border:1px solid var(--line);border-radius:16px;box-shadow:0 8px 24px rgb(0 0 0/.45)}
+.nav a{display:flex;align-items:center;gap:9px;height:44px;padding:0 16px;border:1px solid transparent;border-radius:12px;text-decoration:none;font-size:16px;font-weight:500;transition:background .15s}
+.nav svg,.chip svg{width:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
+.nav a:hover{background:#2a211e}
+.nav a[aria-current]{background:#3b2d28;border-color:#5a463f}
+
+/* Buttons and links */
+.pill{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:24px;border:1px solid var(--line);background:var(--card);font-weight:700;font-size:16px;text-decoration:none;transition:background .15s,border-color .15s}
+.pill:hover{border-color:var(--ink)}.pill:active{transform:translateY(1px)}
+.pill.main{background:var(--ink);color:var(--on);border-color:var(--ink)}.pill.main:hover{background:var(--accent);border-color:var(--accent)}
+.more{white-space:nowrap;color:var(--accent);font-weight:500;text-decoration:none}
+.more::after{content:"";display:inline-block;width:7px;height:7px;margin-left:9px;border:solid;border-width:2px 2px 0 0;transform:rotate(45deg);translate:0 -1px;transition:translate .15s}
+a.more:hover::after,.card:hover .more::after{translate:4px -1px}
+.back{display:inline-flex;align-items:center;min-height:44px;margin-bottom:16px}
+.back::after{order:-1;margin:0 9px 0 2px;transform:rotate(-135deg)}a.back:hover::after{translate:-4px 0}
+
+/* Home */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center;margin-bottom:112px}
+.hero p{font-size:clamp(19px,1.9vw,23px);line-height:1.4;color:#d6cdc9;margin:24px 0 32px;max-width:30ch}
+.acts{display:flex;flex-wrap:wrap;gap:12px}
+.pic{border:1px solid var(--line);border-radius:20px;overflow:hidden;background:var(--card)}
+.pic img{width:100%;height:clamp(420px,62vh,560px);object-fit:cover;object-position:50% 20%}
+.pic a{display:flex;align-items:center;min-height:52px;padding:8px 20px;border-top:1px solid var(--line);font-size:15px;justify-content:space-between;gap:12px;text-decoration:none}
+.block{margin-bottom:112px}.block>h2{margin-bottom:32px}.block>.pill{margin-top:32px}
+.cards{display:grid;gap:28px}
+.card{display:grid;grid-template-columns:minmax(0,11fr) minmax(0,9fr);gap:36px;padding:16px;border:1px solid var(--line);border-radius:20px;background:var(--card);text-decoration:none;transition:border-color .15s,background .15s}
+.card:hover{border-color:#7a6259;background:#1a1513}
+img{display:block;max-width:100%;height:auto}
+.card img{width:100%;aspect-ratio:16/9;object-fit:cover;object-position:0 0;border-radius:10px;background:#0c0c0c}.card img.fit{object-fit:contain;object-position:center}
+.card[href="#fact-checker"] img{aspect-ratio:1142/592}.card[href="#compiler"] img{background:#181818}.card[href="#junction"] img{object-position:center}
+.card>div{align-self:center;padding-right:20px;display:grid;gap:10px}
+.card .more{margin-top:8px}
+.duo{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.duo>div{border-top:1px solid var(--line);padding-top:20px}
+.duo p{margin-top:10px}
+.touch{border:1px solid var(--line);border-radius:20px;padding:clamp(36px,6vw,72px) 24px;text-align:center;background:#24110b}
+.touch .mail{display:block;font-size:clamp(20px,3.3vw,34px);font-weight:500;letter-spacing:-.02em;margin:20px 0 28px;text-decoration-color:var(--accent)}
+.touch .acts{justify-content:center}
+
+/* About */
+.about{display:grid;grid-template-columns:240px minmax(0,1fr);gap:72px}
+.side{position:sticky;top:128px;align-self:start;display:grid;justify-items:center;gap:18px;text-align:center}
+.face{width:152px;height:152px;border-radius:50%;object-fit:cover}
+.side nav{display:grid;justify-items:start;width:100%;margin-top:20px;border-top:1px solid var(--line);padding-top:12px}
+.side nav a{display:flex;align-items:center;min-height:44px;color:var(--soft);text-decoration:none}.side nav a:hover{color:var(--ink)}
+.role1{font-size:clamp(21px,2.3vw,27px);color:var(--soft);margin-top:8px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 30px}
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:12px;font-weight:500;font-size:16px;text-decoration:none;background:none}
+.chip:hover{border-color:var(--ink)}
+.about section{margin-top:72px}.about section>h2{margin-bottom:28px}
+.job+.job{margin-top:44px}
+.job h3{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 20px}
+.job h3 span{font-size:16px;font-weight:400;letter-spacing:0}
+.role{color:var(--accent);margin-top:4px}.job.edu .role{color:var(--soft)}
+.job ul{margin-top:16px;padding-left:20px;list-style:disc}.job li::marker{color:var(--accent)}.job li+li{margin-top:10px}
+.skills div{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,4fr);gap:16px;border-top:1px solid var(--line);padding:14px 0;align-items:baseline}
+.skills dt{font-weight:700;font-size:19px}.skills dd{color:var(--soft)}
+.line .job{position:relative;margin:0;padding:0 0 48px 36px}.line .job:last-child{padding-bottom:0}
+.line .job::before{content:"";box-sizing:border-box;position:absolute;left:0;top:7px;width:16px;height:16px;border-radius:50%;border:2px solid var(--accent);background:var(--bg)}
+.line .now::before{background:var(--accent)}
+.line .job::after{content:"";position:absolute;left:7px;top:31px;bottom:1px;width:2px;background:var(--line)}
+
+/* Case studies */
+.lead{font-size:clamp(20px,2.4vw,28px);line-height:1.35;color:var(--soft);margin:12px 0 48px;max-width:32em}
+.head{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:24px 56px;align-items:end;margin-bottom:40px}
+.head h1{font-size:clamp(38px,5vw,60px)}
+.head p{margin-top:18px;max-width:58ch;font-size:18px}
+.head dl{font-size:16px}
+.head dl div{display:grid;grid-template-columns:64px minmax(0,1fr);border-top:1px solid var(--line);padding:9px 0}
+.head dt{color:var(--soft)}
+figure{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--card)}
+figure img{width:100%}figure.gap{margin-top:36px}figure.small{max-width:460px}figure.mid{max-width:760px}
+.shots{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}figure+.shots{margin-top:28px}.shots.wide{grid-template-columns:minmax(0,1051fr) minmax(0,595fr)}
+figcaption{border-top:1px solid var(--line);padding:12px 20px;font-size:14px;color:var(--soft)}
+.notes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 32px;margin-top:36px}
+.notes.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.notes p{font-size:16px;color:var(--soft);margin-top:4px}
+button{font:inherit;color:inherit;cursor:pointer}
+.next{display:flex;flex-direction:column;gap:4px;margin-top:72px;padding:24px;border:1px solid var(--line);border-radius:16px;font-size:clamp(23px,2.6vw,30px);font-weight:700;letter-spacing:-.02em;line-height:1.2;text-decoration:none;transition:border-color .15s,color .15s}
+.next span{font-size:16px;font-weight:400;letter-spacing:0}.next:hover{border-color:var(--accent);color:var(--accent)}
+/* Fact checker */
+.proof{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:36px 64px;align-items:end;margin-top:56px}
+.bar{display:grid;grid-template-columns:150px minmax(0,1fr) 56px;gap:12px;align-items:center;font-size:16px;padding:7px 0}
+.bar i{height:12px;background:var(--soft);opacity:.45}.bar b{font-weight:500;text-align:right;font-variant-numeric:tabular-nums}
+.bar.best{font-weight:700}.bar.best i{background:var(--accent);opacity:1}.bar.best b{font-weight:700}
+.big{display:block;font-size:clamp(64px,7.5vw,100px);font-weight:700;letter-spacing:-.05em;line-height:.95;margin-bottom:8px}
+
+.foot{width:100%;max-width:1120px;margin:auto;padding:20px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 24px;font-size:15px;color:var(--soft)}
+.foot nav{display:flex;gap:24px}.foot a{display:inline-flex;align-items:center;min-height:44px}.foot a:hover{color:var(--ink)}
+
+@media(max-width:860px){
+  main{padding-top:104px}
+  .hero,.card,.head,.proof,.about{grid-template-columns:minmax(0,1fr)}
+  .hero{gap:40px;margin-bottom:80px}.block{margin-bottom:80px}.pic img{height:340px}
+  .card{gap:20px}.card>div{padding:0 8px 12px}
+  .about{gap:32px}.side{position:static;justify-items:start}.side nav,.side .pill{display:none}.face{width:104px;height:104px}
+  .shots,.shots.wide,.duo{grid-template-columns:minmax(0,1fr)}
+  .notes,.notes.three{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:600px){
+  .nav{top:12px}.nav a{padding:0 13px;font-size:15px}.nav svg{display:none}
+  .notes,.notes.three{grid-template-columns:minmax(0,1fr);gap:20px}
+  .bar{grid-template-columns:minmax(0,1fr) 56px;gap:2px 12px}.bar span{grid-column:1/-1}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<nav class="nav" aria-label="Main">
+  <a href="#home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>Home</a>
+  <a href="#about"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-5 4-7 8-7s8 2 8 7"/></svg>About</a>
+  <a href="#work"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg>Work</a>
+  <a href="#contact"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM3 6l9 7 9-7"/></svg>Contact</a>
+</nav>
+
+<main>
+<div class="view" id="home">
+  <div class="hero">
+    <div>
+      <h1>Yusuf Saghir, software engineer</h1>
+      <p>I build tools, APIs and systems. Now a junior backend engineer at HIVED.</p>
+      <div class="acts"><a class="pill main" href="#work">See my work</a><a class="pill" href="#about">About me</a></div>
+    </div>
+    <div class="pic"><img src="img/yusuf.webp" width="1080" height="1196" alt="Yusuf Saghir"></div>
+  </div>
+  <section class="block"><h2>Selected work</h2>
+    <div class="cards">
+    <a class="card" href="#fact-checker"><img src="img/fact-checker.webp" width="1142" height="592" alt="" loading="lazy"><div><h3>Fact-checking extension</h3><p class="soft">Python, Flask, TypeScript</p><p>Finds claims worth checking in news articles and X posts, and shows the evidence right on the page.</p><span class="more">Read case study</span></div></a>
+    <a class="card" href="#compiler"><img src="img/compiler-error.webp" width="916" height="272" alt="" class="fit" loading="lazy"><div><h3>MiniC compiler</h3><p class="soft">C++, LLVM</p><p>Turns a subset of C into executable LLVM IR, with a hand-written parser.</p><span class="more">Read case study</span></div></a>
+    </div>
+    <a class="pill" href="#work">See all four projects</a>
+  </section>
+  <section class="block"><h2>Where I’ve worked</h2>
+    <div class="duo">
+      <div><h3>HIVED</h3><p>Junior backend engineer in the CX Squad. Built an MCP server that lets staff ask Claude about parcels, plus tracking page and dashboard features.</p><p><a class="more" href="#hived">October 2026 to present</a></p></div>
+      <div><h3>Thought Machine</h3><p>Built a React app for viewing, debugging and republishing scheduled jobs, plus Go APIs. Presented it to around 100 engineers.</p><p><a class="more" href="#thought-machine">June to September 2026</a></p></div>
+      <div><h3>SmallChess</h3><p>Built TypeScript backend features for a chess platform, including game state and a reusable XP system.</p><p><span class="soft">June to September 2025</span></p></div>
+    </div>
+  </section>
+  <section class="touch" id="contact"><h2>Get in touch</h2>
+    <a class="mail" href="mailto:yusufsaghir05@gmail.com">yusufsaghir05@gmail.com</a>
+    <div class="acts"><button class="pill main" id="copy" type="button">Copy email</button><a class="pill" href="https://www.linkedin.com/in/yusuf-saghir-727309298/">LinkedIn</a><a class="pill" href="https://github.com/yusuf2005">GitHub</a></div>
+  </section>
+</div>
+
+<div class="view" id="work" hidden>
+  <h1>Work</h1>
+  <p class="lead">Four projects, from language models to network packets.</p>
+  <div class="cards">
+    <a class="card" href="#fact-checker"><img src="img/fact-checker.webp" width="1142" height="592" alt="" loading="lazy"><div><h3>Fact-checking extension</h3><p class="soft">Python, Flask, TypeScript</p><p>Finds claims worth checking in news articles and X posts, and shows the evidence right on the page.</p><span class="more">Read case study</span></div></a>
+    <a class="card" href="#compiler"><img src="img/compiler-error.webp" width="916" height="272" alt="" class="fit" loading="lazy"><div><h3>MiniC compiler</h3><p class="soft">C++, LLVM</p><p>Turns a subset of C into executable LLVM IR, with a hand-written parser.</p><span class="more">Read case study</span></div></a>
+    <a class="card" href="#sniffer"><img src="img/sniffer-domains.webp" width="877" height="575" alt="" class="fit" loading="lazy"><div><h3>Intrusion detection sniffer</h3><p class="soft">C, pcap, pthreads</p><p>Watches live network traffic for SYN floods, ARP cache poisoning and blocked domains, using a pool of threads.</p><span class="more">Read case study</span></div></a>
+    <a class="card" href="#junction"><img src="img/junction.webp" width="1459" height="775" alt="" loading="lazy"><div><h3>Traffic junction simulator</h3><p class="soft">C#, Unity</p><p>Compares junction designs by average wait, queue length and throughput. Built with a team in Unity.</p><span class="more">Read case study</span></div></a>
+  </div>
+</div>
+
+<div class="view" id="about" hidden><div class="about">
+  <aside class="side"><img class="face" src="img/yusuf-face.webp" width="320" height="320" alt="Yusuf Saghir"><a class="pill" href="#contact">Get in touch</a>
+    <nav aria-label="On this page"><a href="#experience">Work experience</a><a href="#studies">Studies</a><a href="#skills">Skills</a></nav></aside>
+  <div>
+    <h1>Yusuf Saghir</h1><p class="role1">Software engineer</p>
+    <div class="chips"><a class="chip" href="https://www.linkedin.com/in/yusuf-saghir-727309298/">LinkedIn</a><a class="chip" href="https://github.com/yusuf2005">GitHub</a><a class="chip" href="#contact"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM3 6l9 7 9-7"/></svg>Email</a></div>
+    <p>I’m a junior backend engineer at HIVED and a computer science graduate from the University of Warwick. Before that, I was a software engineering intern at Thought Machine.</p>
+    <section id="experience"><h2>Work experience</h2>
+      <div class="line">
+      <div class="job now" id="hived"><h3>HIVED<span class="soft">October 2026 to present</span></h3><p class="role">Junior backend engineer, CX Squad</p><ul><li>Built and own an MCP server that lets staff use Claude to look up parcels, count them by status and query company data.</li><li>Replaced the external feedback form on the recipient tracking page with one built into the page.</li><li>Added advanced filtering to the sender dashboard, by collection, out-for-delivery and delivered dates.</li></ul></div>
+      <div class="job" id="thought-machine"><h3>Thought Machine<span class="soft">June to September 2026</span></h3><p class="role">Software engineering intern, London</p><ul><li>Built a React app, open to engineers across the company, for seeing scheduled jobs on a timeline, debugging failed schedules and republishing jobs.</li><li>Designed and implemented internal and public Go API endpoints for future job runtimes, with protobuf responses and pagination.</li><li>Wrote two design documents and refined them through technical reviews with engineers from several teams.</li><li>Wrote unit and system acceptance tests for the app and API.</li><li>Presented the app to around 100 engineers.</li></ul></div>
+      </div>
+    </section>
+    <section id="studies"><h2>Studies</h2>
+      <div class="job edu" id="study-0"><h3>University of Warwick<span class="soft">2023 to 2026</span></h3><p class="role">BSc Computer Science, upper second class honours</p></div>
+      <div class="job edu" id="study-1"><h3>Luton Sixth Form College<span class="soft">2021 to 2023</span></h3><p class="role">A levels in Mathematics, Biology and Chemistry: A*A*A</p></div>
+      <div class="job edu" id="study-2"><h3>Challney High School for Boys<span class="soft">2016 to 2021</span></h3><p class="role">Ten GCSEs at grades 9 and 8, with a 9 in Mathematics</p></div>
+    </section>
+    <section id="skills"><h2>Skills</h2><dl class="skills" id="sk"></dl></section>
+  </div>
+</div></div>
+
+<article class="view" id="fact-checker" hidden>
+    <a class="more back" href="#work">All work</a>
+    <div class="head">
+      <div><h1>Fact-checking browser extension</h1>
+      <p>Highlights claims worth checking in news articles and X posts, then shows evidence for or against each one without leaving the page. This was my dissertation project.</p></div>
+      <dl><div><dt>Built in</dt><dd>Python, Flask, TypeScript</dd></div><div><dt>Dates</dt><dd>September 2025 to March 2026</dd></div></dl>
+    </div>
+    <figure><img src="img/fact-checker.webp" width="1142" height="592" alt="A highlighted claim in a news article with a pop-up labelled Disputed, listing contradicting fact checks from FactCheck.org, PolitiFact and AFP" loading="lazy"><figcaption>The extension on a news article. It marked the claim as disputed and listed fact checks that contradict it.</figcaption></figure>
+    <ol class="notes">
+      <li><h4>Find claims</h4><p>A DeBERTa-v3 model I fine-tuned picks out the sentences worth checking.</p></li>
+      <li><h4>Gather evidence</h4><p>Google’s Fact Check and Custom Search APIs, filtered to reliable news sources.</p></li>
+      <li><h4>Rank and cache</h4><p>Semantic reranking keeps relevant passages. A local cache avoids repeating work.</p></li>
+      <li><h4>Judge stance</h4><p>A second fine-tuned model labels each source as agreeing, disagreeing or discussing.</p></li>
+    </ol>
+        <figure class="gap small"><img src="img/fact-checker-progress.webp" width="618" height="190" alt="Progress bar over a web page reading: Retrieving evidence 33%" loading="lazy"><figcaption>Progress is shown on the page while evidence is gathered.</figcaption></figure>
+    <div class="proof">
+      <div><h4>Why DeBERTa: it recalled the most claims on the NewsClaims benchmark</h4><div id="bars" style="margin-top:12px"></div></div>
+      <p><span class="big">84.4%</span>of claims detected in my own test set, 135 out of 160.</p>
+    </div>
+    <a class="next" href="#compiler"><span class="soft">Next case study</span>MiniC compiler</a>
+</article>
+
+<article class="view" id="compiler" hidden>
+    <a class="more back" href="#work">All work</a>
+    <div class="head">
+      <div><h1>MiniC compiler</h1>
+      <p>Compiles a subset of C to executable LLVM IR, from parsing through semantic checks to code generation.</p></div>
+      <dl><div><dt>Built in</dt><dd>C++, LLVM</dd></div><div><dt>Dates</dt><dd>October to December 2025</dd></div></dl>
+    </div>
+    <figure><img src="img/compiler-error.webp" width="916" height="272" alt="Terminal output: Error, redefinition of foo at line 5, with a note pointing to the earlier definition at line 1" loading="lazy"><figcaption>Output from the compiler. A redefined function is reported with a note pointing back to the first definition.</figcaption></figure>
+    <ul class="notes three">
+      <li><h4>Parsing</h4><p>I rewrote the supplied grammar into LL(k) form and built a recursive descent parser with its own syntax tree.</p></li>
+      <li><h4>Semantics</h4><p>Scoped symbol resolution, type checks, and a check that every path through a function returns.</p></li>
+      <li><h4>Code generation</h4><p>Lazy boolean evaluation and multi-dimensional arrays, output as LLVM IR.</p></li>
+    </ul>
+        <figure class="gap mid"><img src="img/compiler-tree.webp" width="715" height="385" alt="Class diagram: ASTnode at the root, with declaration, expression and statement classes below it" loading="lazy"><figcaption>The syntax tree classes, from my project report.</figcaption></figure>
+    <a class="next" href="#sniffer"><span class="soft">Next case study</span>Intrusion detection sniffer</a>
+</article>
+
+<article class="view" id="sniffer" hidden>
+    <a class="more back" href="#work">All work</a>
+    <div class="head">
+      <div><h1>Intrusion detection sniffer</h1>
+      <p>Captures live network traffic with pcap and picks out signs of SYN flooding, ARP cache poisoning and requests to blocked domains.</p></div>
+      <dl><div><dt>Built in</dt><dd>C, pcap, pthreads</dd></div><div><dt>Dates</dt><dd>September to December 2024</dd></div></dl>
+    </div>
+    <div class="shots">
+    <figure><img src="img/sniffer-domains.webp" width="877" height="575" alt="Terminal output reporting two blacklisted URL violations with source and destination addresses, then a summary report" loading="lazy"><figcaption>Watching a live interface: requests to two blocked domains, caught as they happen.</figcaption></figure>
+    <figure><img src="img/sniffer-syn.webp" width="988" height="318" alt="Terminal output reporting 10000 SYN packets detected from 10000 IPs" loading="lazy"><figcaption>Testing with a simulated SYN flood: all 10,000 packets counted. A later test counted all 1,000,000.</figcaption></figure>
+    </div>
+    <ul class="notes three">
+      <li><h4>One thread captures</h4><p>It adds each packet to a shared queue and wakes the workers.</p></li>
+      <li><h4>A pool of threads analyses</h4><p>Workers sleep on a condition variable until there is a packet to take.</p></li>
+      <li><h4>Locks protect shared data</h4><p>Separate mutexes guard the queue and the running totals, preventing race conditions.</p></li>
+    </ul>
+    <a class="next" href="#junction"><span class="soft">Next case study</span>Traffic junction simulator</a>
+</article>
+
+<article class="view" id="junction" hidden>
+    <a class="more back" href="#work">All work</a>
+    <div class="head">
+      <div><h1>Traffic junction simulator</h1>
+      <p>A group project for comparing junction designs under different traffic. I developed the core simulation, which measures wait time, queue length and throughput.</p></div>
+      <dl><div><dt>Built in</dt><dd>C#, Unity</dd></div><div><dt>Dates</dt><dd>January to March 2025</dd></div></dl>
+    </div>
+    <figure><img src="img/junction.webp" width="1459" height="775" alt="Bird’s-eye view of the simulation, with cars queuing in several lanes at a crossroads" loading="lazy"><figcaption>The simulation running in Unity, seen from above.</figcaption></figure>
+    <div class="shots wide">
+    <figure><img src="img/junction-inputs.webp" width="1051" height="826" alt="The app’s main page, with traffic inputs on the left and three suggested solutions on the right" loading="lazy"><figcaption>Enter the traffic from each direction, and the app suggests optimal, cost-effective and balanced designs.</figcaption></figure>
+    <figure><img src="img/junction-results.webp" width="471" height="654" alt="Results for a balanced solution: light sequence, number of lanes, average and maximum wait times and queue lengths" loading="lazy"><figcaption>Results for one design: light sequence, lanes, waits and queues.</figcaption></figure>
+    </div>
+    <a class="next" href="#fact-checker"><span class="soft">Next case study</span>Fact-checking extension</a>
+</article>
+</main>
+
+<footer class="foot"><span>© 2026 Yusuf Saghir</span><nav aria-label="Footer"><a href="https://www.linkedin.com/in/yusuf-saghir-727309298/">LinkedIn</a><a href="https://github.com/yusuf2005">GitHub</a><a href="mailto:yusufsaghir05@gmail.com">Email</a></nav></footer>
+
+<script>
+{
+const $ = id => document.getElementById(id), all = q => [...document.querySelectorAll(q)];
+
+/* ---------- Model comparison and skills ---------- */
+$('bars').innerHTML = [['DeBERTa-v3', 78.07], ['DistilBERT', 70.08], ['NLI-DistilRoBERTa', 69.18], ['RoBERTa', 69.07]]
+  .map(([n, v], i) => `<div class="bar${i ? '' : ' best'}"><span>${n}</span><i style="width:${v}%"></i><b>${v.toFixed(1)}%</b></div>`).join('');
+
+$('sk').innerHTML = [['Go', 'Backend work at HIVED, job runtime APIs at Thought Machine'], ['React', 'Job scheduling app at Thought Machine'], ['TypeScript', 'HIVED, SmallChess backend, fact-checking extension'], ['Python, Flask', 'Fact-checking pipeline and model training'],
+  ['AWS', 'HIVED'], ['C++', 'MiniC compiler'], ['C', 'Intrusion detection sniffer'], ['C#', 'Traffic junction simulator'], ['Also', 'Java, SQL, Git, Kubernetes']]
+  .map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('');
+
+/* ---------- Copy email ---------- */
+$('copy').onclick = async () => {
+  try { await navigator.clipboard.writeText('yusufsaghir05@gmail.com'); $('copy').textContent = 'Copied'; }
+  catch { $('copy').textContent = 'Select the address to copy'; }
+  setTimeout(() => $('copy').textContent = 'Copy email', 2000);
+};
+
+/* ---------- Views: the hash names a page, or a section inside one ---------- */
+function route() {
+  let target = $(location.hash.slice(1)); if (!target?.closest('.view')) target = $('home');
+  const view = target.closest('.view'), changed = view.hidden;
+  all('.view').forEach(v => v.hidden = v !== view);
+  const tab = target.id === 'contact' ? 'contact' : ['home', 'about'].includes(view.id) ? view.id : 'work';
+  all('.nav a').forEach(a => a.hash === '#' + tab ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+  if (target === view) scrollTo({ top: 0, behavior: 'instant' }); else target.scrollIntoView({ behavior: changed ? 'instant' : 'smooth' });
+}
+addEventListener('hashchange', route);
+all('a[href^="#"]').forEach(a => a.addEventListener('click', () => { if (a.hash === location.hash) route(); }));
+route();
+}
+</script>
+</body>
+</html>
