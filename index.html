@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <title>Yusuf Saghir</title>
-<meta name="claude:search" content="Personal website and portfolio of Yusuf Saghir, a software engineer. A floating menu leads to a home page, an About page laid out like a CV, and four project case studies with real screenshots: a fact-checking extension, a compiler, a network sniffer and a traffic simulator. Dark with an ember glow and coral accent. Also known as: developer portfolio, online CV, resume site.">
+<meta name="claude:search" content="Personal website and portfolio of Yusuf Saghir, a software engineer. A floating menu switches between an About page, with experience, studies, skills and contact details, and a Projects page with four case studies with real screenshots: a fact-checking extension, a compiler, a network sniffer and a traffic simulator. Dark with an ember glow and coral accent. Also known as: developer portfolio, online CV, resume site.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Yusuf Saghir, software engineer. Projects in language models, compilers, networking and simulation, and experience at HIVED, Thought Machine and SmallChess.">
+<meta name="description" content="Yusuf Saghir, software engineer. Projects in language models, compilers, networking and simulation, and experience at HIVED and Thought Machine.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
@@ -47,14 +47,7 @@ a.more:hover::after,.card:hover .more::after{translate:4px -1px}
 .back{display:inline-flex;align-items:center;min-height:44px;margin-bottom:16px}
 .back::after{order:-1;margin:0 9px 0 2px;transform:rotate(-135deg)}a.back:hover::after{translate:-4px 0}
 
-/* Home */
-.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center;margin-bottom:112px}
-.hero p{font-size:clamp(19px,1.9vw,23px);line-height:1.4;color:#d6cdc9;margin:24px 0 32px;max-width:30ch}
 .acts{display:flex;flex-wrap:wrap;gap:12px}
-.pic{border:1px solid var(--line);border-radius:20px;overflow:hidden;background:var(--card)}
-.pic img{width:100%;height:clamp(420px,62vh,560px);object-fit:cover;object-position:50% 20%}
-.pic a{display:flex;align-items:center;min-height:52px;padding:8px 20px;border-top:1px solid var(--line);font-size:15px;justify-content:space-between;gap:12px;text-decoration:none}
-.block{margin-bottom:112px}.block>h2{margin-bottom:32px}.block>.pill{margin-top:32px}
 .cards{display:grid;gap:28px}
 .card{display:grid;grid-template-columns:minmax(0,11fr) minmax(0,9fr);gap:36px;padding:16px;border:1px solid var(--line);border-radius:20px;background:var(--card);text-decoration:none;transition:border-color .15s,background .15s}
 .card:hover{border-color:#7a6259;background:#1a1513}
@@ -63,10 +56,7 @@ img{display:block;max-width:100%;height:auto}
 .card[href="#fact-checker"] img{aspect-ratio:1142/592}.card[href="#compiler"] img{background:#181818}.card[href="#junction"] img{object-position:center}
 .card>div{align-self:center;padding-right:20px;display:grid;gap:10px}
 .card .more{margin-top:8px}
-.duo{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
-.duo>div{border-top:1px solid var(--line);padding-top:20px}
-.duo p{margin-top:10px}
-.touch{border:1px solid var(--line);border-radius:20px;padding:clamp(36px,6vw,72px) 24px;text-align:center;background:#24110b}
+.touch{margin-top:112px;border:1px solid var(--line);border-radius:20px;padding:clamp(36px,6vw,72px) 24px;text-align:center;background:#24110b}
 .touch .mail{display:block;font-size:clamp(20px,3.3vw,34px);font-weight:500;letter-spacing:-.02em;margin:20px 0 28px;text-decoration-color:var(--accent)}
 .touch .acts{justify-content:center}
 
@@ -123,11 +113,11 @@ button{font:inherit;color:inherit;cursor:pointer}
 
 @media(max-width:860px){
   main{padding-top:104px}
-  .hero,.card,.head,.proof,.about{grid-template-columns:minmax(0,1fr)}
-  .hero{gap:40px;margin-bottom:80px}.block{margin-bottom:80px}.pic img{height:340px}
+  .card,.head,.proof,.about{grid-template-columns:minmax(0,1fr)}
+  .touch{margin-top:80px}
   .card{gap:20px}.card>div{padding:0 8px 12px}
   .about{gap:32px}.side{position:static;justify-items:start}.side nav,.side .pill{display:none}.face{width:104px;height:104px}
-  .shots,.shots.wide,.duo{grid-template-columns:minmax(0,1fr)}
+  .shots,.shots.wide{grid-template-columns:minmax(0,1fr)}
   .notes,.notes.three{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:600px){
@@ -140,54 +130,13 @@ button{font:inherit;color:inherit;cursor:pointer}
 </head>
 <body>
 <nav class="nav" aria-label="Main">
-  <a href="#home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>Home</a>
   <a href="#about"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-5 4-7 8-7s8 2 8 7"/></svg>About</a>
-  <a href="#work"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg>Work</a>
-  <a href="#contact"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM3 6l9 7 9-7"/></svg>Contact</a>
+  <a href="#projects"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg>Projects</a>
 </nav>
 
 <main>
-<div class="view" id="home">
-  <div class="hero">
-    <div>
-      <h1>Yusuf Saghir, software engineer</h1>
-      <p>I build tools, APIs and systems. Now a junior backend engineer at HIVED.</p>
-      <div class="acts"><a class="pill main" href="#work">See my work</a><a class="pill" href="#about">About me</a></div>
-    </div>
-    <div class="pic"><img src="img/yusuf.webp" width="1080" height="1196" alt="Yusuf Saghir"></div>
-  </div>
-  <section class="block"><h2>Selected work</h2>
-    <div class="cards">
-    <a class="card" href="#fact-checker"><img src="img/fact-checker.webp" width="1142" height="592" alt="" loading="lazy"><div><h3>Fact-checking extension</h3><p class="soft">Python, Flask, TypeScript</p><p>Finds claims worth checking in news articles and X posts, and shows the evidence right on the page.</p><span class="more">Read case study</span></div></a>
-    <a class="card" href="#compiler"><img src="img/compiler-error.webp" width="916" height="272" alt="" class="fit" loading="lazy"><div><h3>MiniC compiler</h3><p class="soft">C++, LLVM</p><p>Turns a subset of C into executable LLVM IR, with a hand-written parser.</p><span class="more">Read case study</span></div></a>
-    </div>
-    <a class="pill" href="#work">See all four projects</a>
-  </section>
-  <section class="block"><h2>Where I’ve worked</h2>
-    <div class="duo">
-      <div><h3>HIVED</h3><p>Junior backend engineer in the CX Squad. Built an MCP server that lets staff ask Claude about parcels, plus tracking page and dashboard features.</p><p><a class="more" href="#hived">October 2026 to present</a></p></div>
-      <div><h3>Thought Machine</h3><p>Built a React app for viewing, debugging and republishing scheduled jobs, plus Go APIs. Presented it to around 100 engineers.</p><p><a class="more" href="#thought-machine">June to September 2026</a></p></div>
-      <div><h3>SmallChess</h3><p>Built TypeScript backend features for a chess platform, including game state and a reusable XP system.</p><p><span class="soft">June to September 2025</span></p></div>
-    </div>
-  </section>
-  <section class="touch" id="contact"><h2>Get in touch</h2>
-    <a class="mail" href="mailto:yusufsaghir05@gmail.com">yusufsaghir05@gmail.com</a>
-    <div class="acts"><button class="pill main" id="copy" type="button">Copy email</button><a class="pill" href="https://www.linkedin.com/in/yusuf-saghir-727309298/">LinkedIn</a><a class="pill" href="https://github.com/yusuf2005">GitHub</a></div>
-  </section>
-</div>
-
-<div class="view" id="work" hidden>
-  <h1>Work</h1>
-  <p class="lead">Four projects, from language models to network packets.</p>
-  <div class="cards">
-    <a class="card" href="#fact-checker"><img src="img/fact-checker.webp" width="1142" height="592" alt="" loading="lazy"><div><h3>Fact-checking extension</h3><p class="soft">Python, Flask, TypeScript</p><p>Finds claims worth checking in news articles and X posts, and shows the evidence right on the page.</p><span class="more">Read case study</span></div></a>
-    <a class="card" href="#compiler"><img src="img/compiler-error.webp" width="916" height="272" alt="" class="fit" loading="lazy"><div><h3>MiniC compiler</h3><p class="soft">C++, LLVM</p><p>Turns a subset of C into executable LLVM IR, with a hand-written parser.</p><span class="more">Read case study</span></div></a>
-    <a class="card" href="#sniffer"><img src="img/sniffer-domains.webp" width="877" height="575" alt="" class="fit" loading="lazy"><div><h3>Intrusion detection sniffer</h3><p class="soft">C, pcap, pthreads</p><p>Watches live network traffic for SYN floods, ARP cache poisoning and blocked domains, using a pool of threads.</p><span class="more">Read case study</span></div></a>
-    <a class="card" href="#junction"><img src="img/junction.webp" width="1459" height="775" alt="" loading="lazy"><div><h3>Traffic junction simulator</h3><p class="soft">C#, Unity</p><p>Compares junction designs by average wait, queue length and throughput. Built with a team in Unity.</p><span class="more">Read case study</span></div></a>
-  </div>
-</div>
-
-<div class="view" id="about" hidden><div class="about">
+<div class="view" id="about">
+  <div class="about">
   <aside class="side"><img class="face" src="img/yusuf-face.webp" width="320" height="320" alt="Yusuf Saghir"><a class="pill" href="#contact">Get in touch</a>
     <nav aria-label="On this page"><a href="#experience">Work experience</a><a href="#studies">Studies</a><a href="#skills">Skills</a></nav></aside>
   <div>
@@ -196,7 +145,7 @@ button{font:inherit;color:inherit;cursor:pointer}
     <p>I’m a junior backend engineer at HIVED and a computer science graduate from the University of Warwick. Before that, I was a software engineering intern at Thought Machine.</p>
     <section id="experience"><h2>Work experience</h2>
       <div class="line">
-      <div class="job now" id="hived"><h3>HIVED<span class="soft">October 2026 to present</span></h3><p class="role">Junior backend engineer, CX Squad</p><ul><li>Built and own an MCP server that lets staff use Claude to look up parcels, count them by status and query company data.</li><li>Replaced the external feedback form on the recipient tracking page with one built into the page.</li><li>Added advanced filtering to the sender dashboard, by collection, out-for-delivery and delivered dates.</li></ul></div>
+      <div class="job now" id="hived"><h3>HIVED<span class="soft">October 2026 to present</span></h3><p class="role">Junior backend engineer, CX Squad</p><ul><li>Built and own an MCP server that lets staff use Claude to look up parcels and analyse deliveries by status.</li><li>Replaced the external feedback form on the recipient tracking page with one built into the page.</li><li>Added advanced filtering to the sender dashboard, by collection, out-for-delivery and delivered dates.</li></ul></div>
       <div class="job" id="thought-machine"><h3>Thought Machine<span class="soft">June to September 2026</span></h3><p class="role">Software engineering intern, London</p><ul><li>Built a React app, open to engineers across the company, for seeing scheduled jobs on a timeline, debugging failed schedules and republishing jobs.</li><li>Designed and implemented internal and public Go API endpoints for future job runtimes, with protobuf responses and pagination.</li><li>Wrote two design documents and refined them through technical reviews with engineers from several teams.</li><li>Wrote unit and system acceptance tests for the app and API.</li><li>Presented the app to around 100 engineers.</li></ul></div>
       </div>
     </section>
@@ -207,10 +156,26 @@ button{font:inherit;color:inherit;cursor:pointer}
     </section>
     <section id="skills"><h2>Skills</h2><dl class="skills" id="sk"></dl></section>
   </div>
-</div></div>
+  </div>
+  <section class="touch" id="contact"><h2>Get in touch</h2>
+    <a class="mail" href="mailto:yusufsaghir05@gmail.com">yusufsaghir05@gmail.com</a>
+    <div class="acts"><button class="pill main" id="copy" type="button">Copy email</button><a class="pill" href="https://www.linkedin.com/in/yusuf-saghir-727309298/">LinkedIn</a><a class="pill" href="https://github.com/yusuf2005">GitHub</a></div>
+  </section>
+</div>
+
+<div class="view" id="projects" hidden>
+  <h1>Projects</h1>
+  <p class="lead">Four projects, from language models to network packets.</p>
+  <div class="cards">
+    <a class="card" href="#fact-checker"><img src="img/fact-checker.webp" width="1142" height="592" alt="" loading="lazy"><div><h3>Fact-checking extension</h3><p class="soft">Python, Flask, TypeScript</p><p>Finds claims worth checking in news articles and X posts, and shows the evidence right on the page.</p><span class="more">Read case study</span></div></a>
+    <a class="card" href="#compiler"><img src="img/compiler-error.webp" width="916" height="272" alt="" class="fit" loading="lazy"><div><h3>MiniC compiler</h3><p class="soft">C++, LLVM</p><p>Turns a subset of C into executable LLVM IR, with a hand-written parser.</p><span class="more">Read case study</span></div></a>
+    <a class="card" href="#sniffer"><img src="img/sniffer-domains.webp" width="877" height="575" alt="" class="fit" loading="lazy"><div><h3>Intrusion detection sniffer</h3><p class="soft">C, pcap, pthreads</p><p>Watches live network traffic for SYN floods, ARP cache poisoning and blocked domains, using a pool of threads.</p><span class="more">Read case study</span></div></a>
+    <a class="card" href="#junction"><img src="img/junction.webp" width="1459" height="775" alt="" loading="lazy"><div><h3>Traffic junction simulator</h3><p class="soft">C#, Unity</p><p>Compares junction designs by average wait, queue length and throughput. Built with a team in Unity.</p><span class="more">Read case study</span></div></a>
+  </div>
+</div>
 
 <article class="view" id="fact-checker" hidden>
-    <a class="more back" href="#work">All work</a>
+    <a class="more back" href="#projects">All projects</a>
     <div class="head">
       <div><h1>Fact-checking browser extension</h1>
       <p>Highlights claims worth checking in news articles and X posts, then shows evidence for or against each one without leaving the page. This was my dissertation project.</p></div>
@@ -232,7 +197,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 </article>
 
 <article class="view" id="compiler" hidden>
-    <a class="more back" href="#work">All work</a>
+    <a class="more back" href="#projects">All projects</a>
     <div class="head">
       <div><h1>MiniC compiler</h1>
       <p>Compiles a subset of C to executable LLVM IR, from parsing through semantic checks to code generation.</p></div>
@@ -249,7 +214,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 </article>
 
 <article class="view" id="sniffer" hidden>
-    <a class="more back" href="#work">All work</a>
+    <a class="more back" href="#projects">All projects</a>
     <div class="head">
       <div><h1>Intrusion detection sniffer</h1>
       <p>Captures live network traffic with pcap and picks out signs of SYN flooding, ARP cache poisoning and requests to blocked domains.</p></div>
@@ -268,7 +233,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 </article>
 
 <article class="view" id="junction" hidden>
-    <a class="more back" href="#work">All work</a>
+    <a class="more back" href="#projects">All projects</a>
     <div class="head">
       <div><h1>Traffic junction simulator</h1>
       <p>A group project for comparing junction designs under different traffic. I developed the core simulation, which measures wait time, queue length and throughput.</p></div>
@@ -306,10 +271,10 @@ $('copy').onclick = async () => {
 
 /* ---------- Views: the hash names a page, or a section inside one ---------- */
 function route() {
-  let target = $(location.hash.slice(1)); if (!target?.closest('.view')) target = $('home');
+  const id = location.hash.slice(1); let target = $(id === 'work' ? 'projects' : id); if (!target?.closest('.view')) target = $('about');
   const view = target.closest('.view'), changed = view.hidden;
   all('.view').forEach(v => v.hidden = v !== view);
-  const tab = target.id === 'contact' ? 'contact' : ['home', 'about'].includes(view.id) ? view.id : 'work';
+  const tab = view.id === 'about' ? 'about' : 'projects';
   all('.nav a').forEach(a => a.hash === '#' + tab ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
   if (target === view) scrollTo({ top: 0, behavior: 'instant' }); else target.scrollIntoView({ behavior: changed ? 'instant' : 'smooth' });
 }
